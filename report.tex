@@ -1,0 +1,238 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows}
+\usepackage{pgfplots}
+\begin{document}
+
+\title{Smart ATM System Using Java and Swing}
+
+\author{
+\IEEEauthorblockN{Aniket Deogaonkar}
+\IEEEauthorblockA{
+AI Engineer \
+Email: [your-email@example.com](mailto:your-email@example.com)
+}
+}
+
+\maketitle
+
+\begin{abstract}
+The Smart ATM System is a desktop-based application developed using Java and Swing to simulate real-world ATM operations. The system provides functionalities such as user authentication, balance inquiry, deposit, withdrawal, transaction history, and user registration. It uses file handling techniques to maintain persistent data storage without the need for a database. The project demonstrates core Object-Oriented Programming (OOP) concepts, event-driven programming, and user interface design.
+\end{abstract}
+
+\begin{IEEEkeywords}
+ATM System, Java, Swing, File Handling, GUI, OOP, Banking System
+\end{IEEEkeywords}
+
+\section{Introduction}
+Automated Teller Machines (ATMs) are widely used banking systems that allow users to perform financial transactions without human intervention. This project aims to design and implement a simplified ATM system using Java.
+
+The system replicates real-world ATM functionalities such as secure login, financial transactions, and data storage using a graphical interface.
+
+\section{Objectives}
+The objectives of this project are:
+\begin{itemize}
+\item To design a user-friendly ATM interface
+\item To implement secure login authentication
+\item To provide banking operations like deposit and withdrawal
+\item To maintain transaction history
+\item To ensure data persistence using file handling
+\item To implement user registration with validation
+\end{itemize}
+
+\section{System Architecture}
+The system follows a modular architecture consisting of:
+
+\begin{itemize}
+\item User Class: Stores user details
+\item Transaction Class: Stores transaction records
+\item ATMService: Handles business logic
+\item FileUtil: Manages file operations
+\item GUI (Swing): Provides user interface
+\end{itemize}
+
+\textbf{Flow:}
+\begin{enumerate}
+\item User logs in
+\item System validates credentials
+\item Menu is displayed
+\item User performs operations
+\item Data is saved in files
+\end{enumerate}
+
+\section{Technologies Used}
+\begin{itemize}
+\item Java (Core Programming)
+\item Swing (GUI Development)
+\item File Handling
+\item VS Code
+\end{itemize}
+
+\section{Methodology}
+The development process includes:
+
+\subsection{Requirement Analysis}
+Understanding ATM functionalities and user needs
+
+\subsection{System Design}
+Designing class structure and data flow
+
+\section{System Architecture Diagram}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2cm]
+
+\tikzstyle{box} = [rectangle, draw, text centered, minimum height=1cm]
+\tikzstyle{arrow} = [thick,->]
+
+\node (user) [box] {User};
+\node (gui) [box, below of=user] {GUI (Swing)};
+\node (service) [box, below of=gui] {ATM Service};
+\node (file) [box, below of=service] {File System};
+
+\draw [arrow] (user) -- (gui);
+\draw [arrow] (gui) -- (service);
+\draw [arrow] (service) -- (file);
+
+\end{tikzpicture}
+\caption{System Architecture of ATM System}
+\end{figure}
+
+
+\section{Data Flow Diagram}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2.5cm]
+
+\tikzstyle{process} = [rectangle, draw, text centered, minimum height=1cm]
+\tikzstyle{arrow} = [->, thick]
+
+\node (input) [process] {User Input};
+\node (process1) [process, right of=input, xshift=3cm] {Process Request};
+\node (db) [process, below of=process1] {Data Storage};
+\node (output) [process, right of=process1, xshift=3cm] {Output};
+
+\draw [arrow] (input) -- (process1);
+\draw [arrow] (process1) -- (output);
+\draw [arrow] (process1) -- (db);
+\draw [arrow] (db) -- (process1);
+
+\end{tikzpicture}
+\caption{Data Flow Diagram}
+\end{figure}
+
+
+\section{Sequence Diagram for Login}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2cm]
+
+\tikzstyle{actor} = [rectangle, draw, minimum width=2cm]
+\tikzstyle{arrow} = [->, thick]
+
+\node (user) [actor] {User};
+\node (gui) [actor, right of=user, xshift=3cm] {GUI};
+\node (service) [actor, right of=gui, xshift=3cm] {ATM Service};
+\node (file) [actor, right of=service, xshift=3cm] {File System};
+
+\draw [arrow] (user) -- node[above]{Enter Credentials} (gui);
+\draw [arrow] (gui) -- node[above]{Validate} (service);
+\draw [arrow] (service) -- node[above]{Check Data} (file);
+\draw [arrow] (file) -- node[above]{Return Data} (service);
+\draw [arrow] (service) -- node[above]{Success/Fail} (gui);
+\draw [arrow] (gui) -- node[above]{Display Result} (user);
+
+\end{tikzpicture}
+\caption{Login Sequence Diagram}
+\end{figure}
+
+
+\subsection{Implementation}
+Coding using Java and Swing
+
+\subsection{Testing}
+Testing all features and handling edge cases
+
+\section{Features of the System}
+
+\subsection{User Authentication}
+Login using account number and PIN
+
+\subsection{User Registration}
+New user creation with minimum balance validation (₹500)
+
+\subsection{Banking Operations}
+\begin{itemize}
+\item Check balance
+\item Deposit money
+\item Withdraw money
+\end{itemize}
+
+\subsection{Transaction History}
+Stores and displays user transactions
+
+\subsection{Data Persistence}
+Data stored using text files
+
+\section{File Structure}
+\begin{verbatim}
+ATM-System/
+│
+├── src/
+│   ├── User.java
+│   ├── Transaction.java
+│   ├── FileUtil.java
+│   ├── ATMService.java
+│   ├── LoginGUI.java
+│   ├── MenuGUI.java
+│   ├── RegisterGUI.java
+│
+├── data/
+│   ├── users.txt
+│   ├── transactions.txt
+\end{verbatim}
+
+\section{Results and Discussion}
+The system successfully performs ATM operations such as login, transactions, and user registration. The GUI improves usability and provides a real-world experience.
+
+\textbf{Advantages:}
+\begin{itemize}
+\item Easy to use
+\item Real-world simulation
+\item No database required
+\end{itemize}
+
+\textbf{Limitations:}
+\begin{itemize}
+\item Basic security
+\item File-based storage is less scalable
+\end{itemize}
+
+\section{Future Enhancements}
+\begin{itemize}
+\item Database integration (MySQL)
+\item Web-based system
+\item Secure PIN encryption
+\item Advanced UI design
+\end{itemize}
+
+\section{Conclusion}
+The Smart ATM System demonstrates how real-world banking operations can be implemented using Java. It integrates OOP concepts, file handling, and GUI design effectively and serves as a foundation for advanced systems.
+
+\begin{thebibliography}{00}
+
+\bibitem{b1} Oracle Java Documentation, https://docs.oracle.com
+\bibitem{b2} Java Swing Tutorial, Oracle
+\bibitem{b3} IEEE Software Engineering Resources
+
+\end{thebibliography}
+
+\end{document}
