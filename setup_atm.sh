@@ -18,6 +18,7 @@ touch "$PROJECT/src/Transaction.java"
 touch "$PROJECT/src/FileUtil.java"
 touch "$PROJECT/src/ATMService.java"
 touch "$PROJECT/src/LoginGUI.java"
+touch "$PROJECT/src/RegisterGUI.java"
 touch "$PROJECT/src/MenuGUI.java"
 
 # Create data files
@@ -41,6 +42,7 @@ ATM-System/
 │   ├── FileUtil.java      # File read/write utility
 │   ├── ATMService.java    # Core ATM business logic
 │   ├── LoginGUI.java      # Login screen (Swing GUI)
+│   ├── RegisterGUI.java   # Registration screen (Swing GUI)
 │   └── MenuGUI.java       # Main menu screen (Swing GUI)
 │
 ├── data/
