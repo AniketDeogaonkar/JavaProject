@@ -23,11 +23,18 @@ public class LoginGUI {
         JButton loginBtn = new JButton("Login");
         loginBtn.setBounds(120, 150, 100, 30);
 
+        JButton createBtn = new JButton("Create User");
+        createBtn.setBounds(100, 200, 130, 30);
+
+
+
         frame.add(accLabel);
         frame.add(accField);
         frame.add(pinLabel);
         frame.add(pinField);
         frame.add(loginBtn);
+        frame.add(createBtn);
+
 
         frame.setSize(400, 300);
         frame.setLayout(null);
@@ -52,5 +59,9 @@ public class LoginGUI {
                 JOptionPane.showMessageDialog(frame, "Error ❌");
             }
         });
+
+        createBtn.addActionListener(e -> {
+        new RegisterGUI(service);
+});
     }
 }
